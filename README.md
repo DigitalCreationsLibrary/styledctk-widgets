@@ -37,7 +37,7 @@ def oneB():
     main_window.geometry("300x200")
     main_window.title("Testing the library")
     
-    but= SCTkButton(main_window, theme=1,style=3)
+    but= SCTkButton(main_window, theme=0,style=0)
     but.pack(padx=20,pady=20)
     
     main_window.mainloop()
