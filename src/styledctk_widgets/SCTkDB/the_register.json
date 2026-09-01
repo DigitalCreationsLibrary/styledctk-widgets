@@ -1,1 +1,247 @@
-{"the_register": {"the_counter": 20, "num_themes": 20, "themes": {"0": {"theme_id": 0, "theme_name": "theme 0", "theme_file": "theme0.json", "num_styles": 1, "styles": {"0": {"style_id": 0, "style_name": "0"}}}, "1": {"theme_id": 1, "theme_name": "new theme5555", "theme_file": "theme1.json", "num_styles": 7, "styles": {"0": {"style_id": 0, "style_name": "0"}, "1": {"style_id": 1, "style_name": "1"}, "2": {"style_id": 2, "style_name": "2"}, "3": {"style_id": 3, "style_name": "3"}, "4": {"style_id": 4, "style_name": "4"}, "5": {"style_id": 5, "style_name": "5"}, "6": {"style_id": 6, "style_name": "6"}}}, "2": {"theme_id": 2, "theme_name": "new theme 2", "theme_file": "theme2.json", "num_styles": 7, "styles": {"0": {"style_id": 0, "style_name": "0"}, "1": {"style_id": 1, "style_name": "1"}, "2": {"style_id": 2, "style_name": "2"}, "3": {"style_id": 3, "style_name": "3"}, "4": {"style_id": 4, "style_name": "4"}, "5": {"style_id": 5, "style_name": "5"}, "6": {"style_id": 6, "style_name": "6"}}}, "3": {"theme_id": 3, "theme_name": "new theme 3", "theme_file": "theme3.json", "num_styles": 9, "styles": {"0": {"style_id": 0, "style_name": "0"}, "1": {"style_id": 1, "style_name": "1"}, "2": {"style_id": 2, "style_name": "2"}, "3": {"style_id": 3, "style_name": "3"}, "4": {"style_id": 4, "style_name": "4"}, "5": {"style_id": 5, "style_name": "5"}, "6": {"style_id": 6, "style_name": "6"}, "7": {"style_id": 7, "style_name": "7"}, "8": {"style_id": 8, "style_name": "8"}}}, "4": {"theme_id": 4, "theme_name": "theme 000", "theme_file": "theme4.json", "num_styles": 8, "styles": {"0": {"style_id": 0, "style_name": "0"}, "1": {"style_id": 1, "style_name": "1"}, "2": {"style_id": 2, "style_name": "2"}, "3": {"style_id": 3, "style_name": "3"}, "4": {"style_id": 4, "style_name": "4"}, "5": {"style_id": 5, "style_name": "5"}, "6": {"style_id": 6, "style_name": "6"}, "7": {"style_id": 7, "style_name": "7"}}}, "5": {"theme_id": 5, "theme_name": "theme 012", "theme_file": "theme5.json", "num_styles": 9, "styles": {"0": {"style_id": 0, "style_name": "0"}, "1": {"style_id": 1, "style_name": "1"}, "2": {"style_id": 2, "style_name": "2"}, "3": {"style_id": 3, "style_name": "3"}, "4": {"style_id": 4, "style_name": "4"}, "5": {"style_id": 5, "style_name": "5"}, "6": {"style_id": 6, "style_name": "6"}, "7": {"style_id": 7, "style_name": "7"}, "8": {"style_id": 8, "style_name": "8"}}}, "6": {"theme_id": 6, "theme_name": "theme 0-test cpy as", "theme_file": "theme6.json", "num_styles": 9, "styles": {"0": {"style_id": 0, "style_name": "0"}, "1": {"style_id": 1, "style_name": "1"}, "2": {"style_id": 2, "style_name": "2"}, "3": {"style_id": 3, "style_name": "3"}, "4": {"style_id": 4, "style_name": "4"}, "5": {"style_id": 5, "style_name": "5"}, "6": {"style_id": 6, "style_name": "6"}, "7": {"style_id": 7, "style_name": "7"}, "8": {"style_id": 8, "style_name": "8"}}}, "7": {"theme_id": 7, "theme_name": "theme default", "theme_file": "theme7.json", "num_styles": 9, "styles": {"0": {"style_id": 0, "style_name": "0"}, "1": {"style_id": 1, "style_name": "1"}, "2": {"style_id": 2, "style_name": "2"}, "3": {"style_id": 3, "style_name": "3"}, "4": {"style_id": 4, "style_name": "4"}, "5": {"style_id": 5, "style_name": "5"}, "6": {"style_id": 6, "style_name": "6"}, "7": {"style_id": 7, "style_name": "7"}, "8": {"style_id": 8, "style_name": "8"}}}, "8": {"theme_id": 8, "theme_name": "theme yt1", "theme_file": "theme8.json", "num_styles": 1, "styles": {"0": {"style_id": 0, "style_name": "0"}}}, "9": {"theme_id": 9, "theme_name": "theme default2", "theme_file": "theme9.json", "num_styles": 1, "styles": {"0": {"style_id": 0, "style_name": "0"}}}, "10": {"theme_id": 10, "theme_name": "new theme2", "theme_file": "theme10.json", "num_styles": 7, "styles": {"0": {"style_id": 0, "style_name": "0"}, "1": {"style_id": 1, "style_name": "1"}, "2": {"style_id": 2, "style_name": "2"}, "3": {"style_id": 3, "style_name": "3"}, "4": {"style_id": 4, "style_name": "4"}, "5": {"style_id": 5, "style_name": "5"}, "6": {"style_id": 6, "style_name": "6"}}}, "11": {"theme_id": 11, "theme_name": "theme test added numbers", "theme_file": "theme11.json", "num_styles": 1, "styles": {"0": {"style_id": 0, "style_name": "0"}}}, "12": {"theme_id": 12, "theme_name": "theme 0 test 2", "theme_file": "theme12.json", "num_styles": 1, "styles": {"0": {"style_id": 0, "style_name": "0"}}}, "13": {"theme_id": 13, "theme_name": "new  save as", "theme_file": "theme13.json", "num_styles": 7, "styles": {"0": {"style_id": 0, "style_name": "0"}, "1": {"style_id": 1, "style_name": "1"}, "2": {"style_id": 2, "style_name": "2"}, "3": {"style_id": 3, "style_name": "3"}, "4": {"style_id": 4, "style_name": "4"}, "5": {"style_id": 5, "style_name": "5"}, "6": {"style_id": 6, "style_name": "6"}}}, "14": {"theme_id": 14, "theme_name": "theme yt1 255", "theme_file": "theme14.json", "num_styles": 1, "styles": {"0": {"style_id": 0, "style_name": "0"}}}, "15": {"theme_id": 15, "theme_name": "theme test hover switch", "theme_file": "theme15.json", "num_styles": 1, "styles": {"0": {"style_id": 0, "style_name": "0"}}}, "16": {"theme_id": 16, "theme_name": "for testing", "theme_file": "theme16.json", "num_styles": 1, "styles": {"0": {"style_id": 0, "style_name": "0"}}}, "17": {"theme_id": 17, "theme_name": "theme 0- theme radio", "theme_file": "theme17.json", "num_styles": 1, "styles": {"0": {"style_id": 0, "style_name": "0"}}}, "18": {"theme_id": 18, "theme_name": "theme 0-radio button yt1", "theme_file": "theme18.json", "num_styles": 1, "styles": {"0": {"style_id": 0, "style_name": "0"}}}, "19": {"theme_id": 19, "theme_name": "theme 0-yt1 slider", "theme_file": "theme19.json", "num_styles": 1, "styles": {"0": {"style_id": 0, "style_name": "0"}}}}}, "all_widgets": {"button": {"name": "CTkButton", "type": 1}, "label": {"name": "CTkLabel", "type": 1}, "entry": {"name": "CTkEntry", "type": 1}, "radiobutton": {"name": "CTkRadioButton", "type": 8}, "frame": {"name": "CTkFrame", "type": 1}, "textbox": {"name": "CTkTextbox", "type": 1}, "scrollbar": {"name": "CTkScrollbar", "type": 4}, "slider": {"name": "CTkSlider", "type": 4}, "combobox": {"name": "CTkComboBox", "type": 1}, "checkbox": {"name": "CTkCheckBox", "type": 1}, "scrollableframe": {"name": "CTkScrollableFrame", "type": 6}, "optionmenu": {"name": "CTkOptionMenu", "type": 1}, "segmentedbutton": {"name": "CTkSegmentedButton", "type": 1}, "switch": {"name": "CTkSwitch", "type": 7}, "progressbar": {"name": "CTkProgressBar", "type": 5}, "inputdialog": {"name": "CTkButton", "type": 2}, "tabview": {"name": "CTkTabview", "type": 3}}}
+{
+    "the_register": {
+        "the_counter": 20,
+        "num_themes": 5,
+        "themes": {
+            "0": {
+                "theme_id": 0,
+                "theme_name": "theme 0",
+                "theme_file": "theme0.json",
+                "num_styles": 1,
+                "styles": {
+                    "0": {
+                        "style_id": 0,
+                        "style_name": "0"
+                    }
+                }
+            },
+            "1": {
+                "theme_id": 1,
+                "theme_name": "new theme 1",
+                "theme_file": "theme1.json",
+                "num_styles": 7,
+                "styles": {
+                    "0": {
+                        "style_id": 0,
+                        "style_name": "0"
+                    },
+                    "1": {
+                        "style_id": 1,
+                        "style_name": "1"
+                    },
+                    "2": {
+                        "style_id": 2,
+                        "style_name": "2"
+                    },
+                    "3": {
+                        "style_id": 3,
+                        "style_name": "3"
+                    },
+                    "4": {
+                        "style_id": 4,
+                        "style_name": "4"
+                    },
+                    "5": {
+                        "style_id": 5,
+                        "style_name": "5"
+                    },
+                    "6": {
+                        "style_id": 6,
+                        "style_name": "6"
+                    }
+                }
+            },
+            "2": {
+                "theme_id": 2,
+                "theme_name": "theme 2",
+                "theme_file": "theme2.json",
+                "num_styles": 7,
+                "styles": {
+                    "0": {
+                        "style_id": 0,
+                        "style_name": "0"
+                    },
+                    "1": {
+                        "style_id": 1,
+                        "style_name": "1"
+                    },
+                    "2": {
+                        "style_id": 2,
+                        "style_name": "2"
+                    },
+                    "3": {
+                        "style_id": 3,
+                        "style_name": "3"
+                    },
+                    "4": {
+                        "style_id": 4,
+                        "style_name": "4"
+                    },
+                    "5": {
+                        "style_id": 5,
+                        "style_name": "5"
+                    },
+                    "6": {
+                        "style_id": 6,
+                        "style_name": "6"
+                    }
+                }
+            },
+            "3": {
+                "theme_id": 3,
+                "theme_name": "theme 3",
+                "theme_file": "theme3.json",
+                "num_styles": 9,
+                "styles": {
+                    "0": {
+                        "style_id": 0,
+                        "style_name": "0"
+                    },
+                    "1": {
+                        "style_id": 1,
+                        "style_name": "1"
+                    },
+                    "2": {
+                        "style_id": 2,
+                        "style_name": "2"
+                    },
+                    "3": {
+                        "style_id": 3,
+                        "style_name": "3"
+                    },
+                    "4": {
+                        "style_id": 4,
+                        "style_name": "4"
+                    },
+                    "5": {
+                        "style_id": 5,
+                        "style_name": "5"
+                    },
+                    "6": {
+                        "style_id": 6,
+                        "style_name": "6"
+                    },
+                    "7": {
+                        "style_id": 7,
+                        "style_name": "7"
+                    },
+                    "8": {
+                        "style_id": 8,
+                        "style_name": "8"
+                    }
+                }
+            },
+            "4": {
+                "theme_id": 4,
+                "theme_name": "theme 4",
+                "theme_file": "theme4.json",
+                "num_styles": 8,
+                "styles": {
+                    "0": {
+                        "style_id": 0,
+                        "style_name": "0"
+                    },
+                    "1": {
+                        "style_id": 1,
+                        "style_name": "1"
+                    },
+                    "2": {
+                        "style_id": 2,
+                        "style_name": "2"
+                    },
+                    "3": {
+                        "style_id": 3,
+                        "style_name": "3"
+                    },
+                    "4": {
+                        "style_id": 4,
+                        "style_name": "4"
+                    },
+                    "5": {
+                        "style_id": 5,
+                        "style_name": "5"
+                    },
+                    "6": {
+                        "style_id": 6,
+                        "style_name": "6"
+                    },
+                    "7": {
+                        "style_id": 7,
+                        "style_name": "7"
+                    }
+                }
+            }
+        }
+            
+    },
+    "all_widgets": {
+        "button": {
+            "name": "CTkButton",
+            "type": 1
+        },
+        "label": {
+            "name": "CTkLabel",
+            "type": 1
+        },
+        "entry": {
+            "name": "CTkEntry",
+            "type": 1
+        },
+        "radiobutton": {
+            "name": "CTkRadioButton",
+            "type": 8
+        },
+        "frame": {
+            "name": "CTkFrame",
+            "type": 1
+        },
+        "textbox": {
+            "name": "CTkTextbox",
+            "type": 1
+        },
+        "scrollbar": {
+            "name": "CTkScrollbar",
+            "type": 4
+        },
+        "slider": {
+            "name": "CTkSlider",
+            "type": 4
+        },
+        "combobox": {
+            "name": "CTkComboBox",
+            "type": 1
+        },
+        "checkbox": {
+            "name": "CTkCheckBox",
+            "type": 1
+        },
+        "scrollableframe": {
+            "name": "CTkScrollableFrame",
+            "type": 6
+        },
+        "optionmenu": {
+            "name": "CTkOptionMenu",
+            "type": 1
+        },
+        "segmentedbutton": {
+            "name": "CTkSegmentedButton",
+            "type": 1
+        },
+        "switch": {
+            "name": "CTkSwitch",
+            "type": 7
+        },
+        "progressbar": {
+            "name": "CTkProgressBar",
+            "type": 5
+        },
+        "inputdialog": {
+            "name": "CTkButton",
+            "type": 2
+        },
+        "tabview": {
+            "name": "CTkTabview",
+            "type": 3
+        }
+    }
+}
