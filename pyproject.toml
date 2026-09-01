@@ -27,6 +27,7 @@ classifiers = [
 dependencies = [
   "click",
   "customtkinter>=5.2.2",
+  "termcolor"
 
 ]
 

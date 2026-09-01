@@ -1,0 +1,36 @@
+{
+    "the_register":{
+    "num_themes":4,
+    "themes":{
+        "0":
+            {"theme_id": 0, "theme_name": "theme 0","theme_file":"theme0.json","num_styles":7},
+        "1":
+            {"theme_id": 1, "theme_name": "theme 1","theme_file":"theme1.json","num_styles":7 },
+        "2":
+            {"theme_id": 2, "theme_name": "theme 2","theme_file":"theme2.json","num_styles":7  },
+        "3":
+            {"theme_id": 3, "theme_name": "theme 3","theme_file":"theme3.json","num_styles":7}
+    }
+    
+},
+
+"all_widgets":{
+"button":{"name":"CTkButton","type":1},
+"label":{"name":"CTkLabel","type":1},
+"entry"    :{"name":"CTkEntry","type":1},
+"radiobutton":{"name":"CTkRadioButton","type":1},
+"frame":{"name":"CTkFrame","type":1},
+"textbox":{"name":"CTkTextbox","type":1},
+"scrollbar":{"name":"CTkScrollbar","type":1},
+"slider": {"name":"CTkSlider","type":1},
+"combobox":{"name":"CTkComboBox","type":1},
+"checkbox":{"name":"CTkCheckBox","type":1},
+"scrollableframe":{"name":"CTkScrollableFrame","type":1},
+"optionmenu":{"name":"CTkOptionMenu","type":1},
+"segmentedbutton":{"name":"CTkSegmentedButton","type":1},
+"switch":{"name":"CTkSwitch","type":1},
+"progressbar": {"name":"CTkProgressBar","type":1},
+"inputdialog": {"name":"CTkButton","type":2},
+"tabview":{"name":"CTkTabview","type":3}
+}
+}
