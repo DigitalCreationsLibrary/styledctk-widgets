@@ -44,7 +44,7 @@ from styledctk_widgets.COMM  import MessageBox
 
     # file_name="theme"+str(theme) +".json" 
 def delete_theme_from_register(deleted_theme_ids, deleted_data):
-    print("I am deleting the themes from the register file")
+    
     # the_register["num_themes"] = the_register["num_themes"] - len(deleted_themes)
     save_new_register()
  

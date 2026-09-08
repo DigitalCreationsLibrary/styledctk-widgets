@@ -1,7 +1,7 @@
 {
     "the_register": {
-        "the_counter": 20,
-        "num_themes": 5,
+        "the_counter": 1,
+        "num_themes": 1,
         "themes": {
             "0": {
                 "theme_id": 0,
@@ -15,8 +15,7 @@
                     }
                 }
             }
-    
-        }    
+        }
     },
     "all_widgets": {
         "button": {

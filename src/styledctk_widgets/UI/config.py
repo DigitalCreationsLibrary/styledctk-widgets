@@ -9,6 +9,8 @@ from styledctk_widgets.SCTkDB.DBUtils.ThemeValues import data as the_data
 
 import logging
 from styledctk_widgets.COMM  import MessageBox
+from styledctk_widgets.UI.copycode import CopyCode
+
 my_register = None
 
 
@@ -16,6 +18,9 @@ logging.basicConfig(level=logging.DEBUG)
 
 # logging.disable()
 logging.disable(logging.NOTSET)
+
+
+       
 
 class the_register_class():
     def __init__(self):
@@ -169,7 +174,36 @@ class the_register_class():
 
         widg.__class__.mro()[1].configure(widg, fg_color=widg._fg_color)
 
-    
+    def display_code(self,the_values,type,my_widget):
+        widget_name =my_widget.__str__().split('.')[-1][1:-1]
+        #widget_name = self.selected_widget
+        code=self.prepare_code(widget_name,the_values)
+        self.display_cwindow(widget_name,code)
+
+    def prepare_code(self,widget_name,the_values):
+        code = f"{widget_name}.configure(\n"
+        for key, value in the_values.items():
+            if isinstance(value, str):
+                code += f"{key}='{value}'s, \n"
+            elif isinstance(value, bool):
+                code += f"{key}={value}b, \n"
+            elif isinstance(value, (int, float)):
+                code += f"{key}={value}n, \n"
+            elif isinstance(value, (list)):
+                code += f"{key}={value}l, \n"
+            elif isinstance(value, (tuple)):
+                code += f"{key}={value}t, \n"
+
+        code = code.rstrip(', ') 
+        code += ")"
+        return code
+
+    def display_cwindow(self,widget_name,code):
+        cc= self.copy_code = CopyCode()   
+        the_code= cc(widget_name, code)
+
+        
+   
     def configure_this(self,the_values,type,my_widget):
         self.error_label_preview.configure(text="")
         self.error_label_json.configure(text="")
@@ -365,7 +399,11 @@ class the_register_class():
     
             preview = ctk.CTkButton(display_zone,text="Preview", fg_color="#4f1e43", text_color="#e4e1e9", font=("MuseoModerno",14,"bold"), width=150, height=35,hover_color="#7f4a6e", border_width =5,border_color="#f6b2df",command=lambda:preview_widget(1))
             preview.grid(row=0,column=1, sticky="ne", pady=5,padx=5)
-            self.display_zone=display_zone          
+            self.display_zone=display_zone      
+
+            code = ctk.CTkButton(display_zone,text="Export To Code", fg_color="#4f1e43", text_color="#e4e1e9", font=("MuseoModerno",14,"bold"), width=150, height=35,hover_color="#7f4a6e", border_width =2,border_color="#f6b2df",command=lambda:code_widget(1))
+            code.grid(row=1,column=1, sticky="ne", pady=5,padx=5)
+            self.display_zone=display_zone        
   
             
             self.error_label_preview = error_label_preview
@@ -551,7 +589,7 @@ class the_register_class():
         preview_widget(1)
         
     def update_the_mapping(self, deleted_index, deleted_id):
-        print("I am updating the mapping")
+        
         self.mapping={"inds":{}, "ids":{}}
         ind = 0
         for id in self.themes_data[0]["themes"].keys():
@@ -598,6 +636,7 @@ class the_register_class():
         display_widget_common_properties(0)
         display_widget_specific_properties(0) 
         reset_lists(0)   
+
         
         preview_widget(1)
     
@@ -751,6 +790,32 @@ def change_selected_widget(choice):
     
     
     preview_widget(0)
+def code_widget(state):
+    global my_register  
+    
+    
+    my_widget=my_register.my_widgets[my_register.selected_widget]["object"]
+
+
+    the_values=[]
+    indicator = True
+
+    if state:
+        theme_values,indicator = my_register.get_new_values(my_register.selected_style,my_register.selected_widget, my_register.selected_theme_ind)
+    #BUG:
+    #[x] fix the key error problem    
+    else:
+        
+        theme_values = TV.recupThemeValues(my_register.selected_theme_ind,my_register.selected_style,my_register.selected_widget)
+        
+        
+    
+    type = my_register.my_widgets[my_register.selected_widget]["type"]
+    if indicator:
+        my_register.configure_this(theme_values,type,my_widget)
+        my_register.display_code(theme_values,type,my_widget)
+
+
 def preview_widget(state):
     global my_register
     
@@ -814,7 +879,6 @@ def correctValueTheme(event):
 def update_data()    :
     global my_register
     if my_register.theme_deletion:
-        print("I am updating data")
         mb = MessageBox()
         answer = mb("Do You Want To Delete The Themes Files Permenantly ?")
         if answer:
@@ -834,6 +898,7 @@ def delete_theme():
         answer = mb("Do You Really Want to Delete These Theme ?")
         if answer:
             my_register.delete_theme()
+            
     
     
         
@@ -871,7 +936,7 @@ def fill_left_pane(left_pane):
     button_delete_th = ctk.CTkButton(frame_theme_buttons,text="➖Delete", fg_color="#debecd",width=30,text_color="#402a36", hover_color="#D5B7C5", command = delete_theme)
     button_delete_th.grid(row=1, column=1, padx=5, pady=5, sticky="e")
     
-    button_update_data = ctk.CTkButton(frame_theme_buttons,text="⚠️Update Themes List", fg_color="#debecd",width=30,text_color="#402a36", hover_color="#D5B7C5", command = update_data)
+    button_update_data = ctk.CTkButton(frame_theme_buttons,text="⚠️Update Themes List After Theme Deletion", fg_color="#debecd",width=30,text_color="#402a36", hover_color="#D5B7C5", command = update_data)
     button_update_data.grid(row=1, column=0, padx=5, pady=5, sticky="e")    
 
     label_styles = ctk.CTkLabel(left_pane, text="Styles", fg_color="transparent", text_color="#f6b2df",font=("MuseoModerno",18,"normal"))
@@ -962,16 +1027,20 @@ placeholder_text_color= "#130e11", font=("MuseoModerno",14,"normal"))
     bottom_rframe = ctk.CTkFrame(right_pane, height=50, fg_color="transparent",)
     bottom_rframe.pack(pady=2,padx=2,fill="x", side="bottom")
 
+
     bottom_rfframe_savebtn = ctk.CTkButton(bottom_rframe, text="Save", hover_color="#e9a6d3", fg_color="#f6b2df", text_color="#4f1e43", font=("MuseoModerno",14,"bold"), width=150, height=35, command=my_register.save_this_theme)   
 
     bottom_rfframe_savebtn.pack(pady=10,padx=10, side ="right")
     
-    bottom_rframe_saveasbtn = ctk.CTkButton(bottom_rframe, text="Copy As", fg_color="#f6b2df", text_color="#4f1e43", font=("MuseoModerno",14,"bold"), width=150, height=35,hover_color="#e9a6d3", command=my_register.save_new_theme)   
+    bottom_rframe_saveasbtn = ctk.CTkButton(bottom_rframe, text="Copy As New Theme", fg_color="#f6b2df", text_color="#4f1e43", font=("MuseoModerno",14,"bold"), width=150, height=35,hover_color="#e9a6d3", command=my_register.save_new_theme)   
     bottom_rframe_saveasbtn.pack(pady=10,padx=10, side ="right")  
     
     
     bottom_rframe_previewbtn = ctk.CTkButton(bottom_rframe, text="preview", fg_color="#4f1e43", text_color="#e4e1e9", font=("MuseoModerno",14,"bold"), width=150, height=35,hover_color="#7f4a6e",border_width =5,border_color="#f6b2df", command=lambda: preview_widget(1))   
     bottom_rframe_previewbtn.pack(pady=10,padx=10, side ="left")  
+
+    bottom_rfframe_code = ctk.CTkButton(bottom_rframe, text="Export To Code", fg_color="#4f1e43", text_color="#e4e1e9", font=("MuseoModerno",14,"bold"), width=150, height=35,hover_color="#7f4a6e",border_width =2,border_color="#f6b2df", command=lambda: code_widget(1))   
+    bottom_rfframe_code.pack(pady=10,padx=10, side ="left")
     
     my_register.create_error_zone(bottom_rframe)
     
@@ -1073,3 +1142,5 @@ def show_config_window():
 
 def config_themes():
     show_config_window()
+
+

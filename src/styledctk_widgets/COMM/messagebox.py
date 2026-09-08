@@ -26,15 +26,16 @@ class MessageBox():
             self.win.geometry("500x250+500+200")
             self.label2.pack(padx=10, pady=10)
         if ask:
-            self.cancbut = ctk.CTkButton(panel_buttons, text="✖️No", command=self.win.destroy)
+            self.cancbut = ctk.CTkButton(panel_buttons, text="✖️No",hover_color="#87c7e7", fg_color="#8ccff0", text_color="#003546", font=("MuseoModerno",14,"bold"), width=150, height=35, command=self.win.destroy)
             self.cancbut.grid(row=0, column=0, padx=20,pady=10, sticky="w")        
-            self.okbut = ctk.CTkButton(panel_buttons, text="✔️Yes", command =self.confirm)
+            self.okbut = ctk.CTkButton(panel_buttons, text="✔️Yes",hover_color="#e9a6d3", fg_color="#f6b2df", text_color="#4f1e43", font=("MuseoModerno",14,"bold"), width=150, height=35,  command =self.confirm)
             self.okbut.grid(row=0, column=1, padx=20,pady=10, sticky="e")
             self.win.grab_set()
             self.win.wait_window() 
             return self.answer
         else:
-            self.closebut = ctk.CTkButton(panel_buttons, text="Close", command =self.win.destroy)
+            self.closebut = ctk.CTkButton(panel_buttons, text="Close",fg_color="#8ccff0", text_color="#003546", font=("MuseoModerno",14,"bold"),hover_color="#87c7e7", width=150, height=35,
+             command =self.win.destroy)
             self.closebut.grid(row=0, column=1, padx=20,pady=10, sticky="e")
             self.win.grab_set()
             self.win.wait_window() 
