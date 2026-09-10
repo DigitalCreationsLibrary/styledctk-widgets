@@ -1,6 +1,7 @@
 import json
 import copy
 import os
+import glob
 
 import logging
 from pathlib import Path
@@ -11,7 +12,7 @@ import sys
 # from ...COMM.messagebox import MessageBox
 from styledctk_widgets.COMM  import MessageBox
 
-# print("the register : " + str(the_register))
+
 
 the_register,all_widgets = get_register_from_file()
 num_themes = the_register["num_themes"]
@@ -24,6 +25,23 @@ defined=[not_define for _ in range(num_themes)]
 
 app_theme =0
 app_style =0
+
+def get_me_my_new_theme_values():
+    global num_themes
+    global the_register
+    global themes_id_ind
+    return [num_themes, the_register["num_themes"], themes_id_ind]
+
+def set_me_my_new_theme_value():
+    global num_themes
+    global the_register
+    num_themes = the_register["num_themes"]
+
+def set_new_mapping(new_mapping): 
+    global themes_id_ind
+
+    themes_id_ind = new_mapping
+
 
 
 def update_register(selected_theme_ind,new_theme_name,new_theme_id, new_ind):
@@ -41,6 +59,7 @@ def update_register(selected_theme_ind,new_theme_name,new_theme_id, new_ind):
     
     update_num_styles(selected_theme_ind)
     save_new_register()
+
 
 def getValuesFromFile(ind,id,style):
     global data
@@ -127,11 +146,7 @@ def save_data_to_file(selected_theme_ind):
     full_path = grandparent_directory / file_name 
     try:
         with open(full_path, 'w') as f:
-            # data[theme] = json.load(f)
-            # defined[theme] = True
-            # data[selected_theme_ind][].update({})
-            # print(json.dumps()) 
-            # print(data[selected_theme_ind])
+
             try:
                 json.dump(data[selected_theme_ind], f)
                 
@@ -269,6 +284,8 @@ def reset_indexes()  :
     global num_themes
     global themes_id_ind
     ind=0
+
+
     
     for i in the_register["themes"].keys():
     # for i in range (num_themes):
@@ -284,6 +301,8 @@ def reset_indexes()  :
     num_inds=len(themes_id_ind["inds"].keys())
 
 
+
+
     
 def recupAllThemes() -> list:
     global data
@@ -294,6 +313,7 @@ def recupAllThemes() -> list:
     ind=0
     #BUG
     #[ ] fix the styles length number
+
     for i in the_register["themes"].keys():
     # for i in range (num_themes):
         id = the_register["themes"][i]["theme_id"]
@@ -310,13 +330,14 @@ def recupAllThemes() -> list:
     num_inds=len(themes_id_ind["inds"].keys())
 
 
+
     return [the_register,data, all_widgets,themes_id_ind]
 def save_data_to_new_file(new_theme_id, new_ind):
 
         global data
         global the_register
         global num_themes
-    
+
         file_name= "theme"+str(new_theme_id)+".json"
         current_script_path = Path(__file__).resolve()
         grandparent_directory = current_script_path.parent.parent
@@ -327,8 +348,7 @@ def save_data_to_new_file(new_theme_id, new_ind):
             # data[theme] = json.load(f)
             # defined[theme] = True
             # data[selected_theme_ind][].update({})
-            # print(json.dumps()) 
-            # print(data[selected_theme_ind])
+
                 try:
                     json.dump(data[new_ind], f)
                 except:
@@ -340,7 +360,7 @@ def save_data_to_new_file(new_theme_id, new_ind):
             mb = MessageBox()
             mb("Missing theme"+str(new_theme_id)+".json file.\nThe Library Must be reinstalled !","The missing file: \n"+str(full_path), ask=False)
             sys.exit()
-    
+
 def save_to_new_theme(new_theme_name, new_common, new_specific, selected_theme_ind, selected_style, selected_widget):
     global data
     global the_register
@@ -351,26 +371,49 @@ def save_to_new_theme(new_theme_name, new_common, new_specific, selected_theme_i
     new_theme_id=the_register["the_counter"]
     the_register["the_counter"]=the_register["the_counter"]+1
     new_ind = the_register["num_themes"]
-    
+
+
+  
     themes_id_ind["ids"].update({new_theme_id:new_ind})
     themes_id_ind["inds"].update({new_ind:new_theme_id})
+
+
     
     
     new_theme_data = copy.deepcopy(data[selected_theme_ind])    
     new_theme_data[selected_widget].update({"common":new_common})
     new_theme_data[selected_widget]["specific"].update({str(selected_style):new_specific})
     data.append(new_theme_data)
+    
     defined.append(True)
+
     save_data_to_new_file(new_theme_id, new_ind)
     update_register(selected_theme_ind,new_theme_name,new_theme_id, new_ind)
+
+
+
+def clean_the_backup_files():
+    current_script_path = Path(__file__).resolve()
+    grandparent_directory = current_script_path.parent.parent 
+    pattern = os.path.join(grandparent_directory, "*-bk.json")
+    mb=MessageBox()
+    for file_path in glob.glob(pattern):
+        if os.path.isfile(file_path):
+            try:
+                os.remove(file_path)
+                # print(f"Deleted: {file_path}")
+            except:
+                mb("Unknown Error. Sorry!")
+                sys.exit()
     
+    mb("Cleaning Done!",ask=False)
 def delete_theme_files(deleted_themes_ids, deleted_data)    :
     global themes_id_ind
 
     register = deleted_data[0]
 
     # themes = deleted_data[1]
-    print("I am deleting theme files")
+    
     current_script_path = Path(__file__).resolve()
     grandparent_directory = current_script_path.parent.parent    
     for id in deleted_themes_ids:        
@@ -387,6 +430,13 @@ def delete_theme_files(deleted_themes_ids, deleted_data)    :
             mb = MessageBox()
             mb("Missing theme"+str(id)+".json file.\nThe File Must be reinstalled","The missing file: \n"+str(full_path), ask=False)
             sys.exit()
+
+        except FileExistsError:
+            mb = MessageBox()
+            mb(new_file_name+ " exists \n You should clean backup files", ask=False)
+            sys.exit()
+
+            
 
     
     

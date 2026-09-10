@@ -5,6 +5,12 @@ import importlib
 import copy
 
 from styledctk_widgets.SCTkDB.DBUtils import ThemeValues as TV
+from styledctk_widgets.SCTkDB.DBUtils.ThemeValues import  get_me_my_new_theme_values as gtv
+
+from styledctk_widgets.SCTkDB.DBUtils.ThemeValues import  set_me_my_new_theme_value as stv
+
+from styledctk_widgets.SCTkDB.DBUtils.ThemeValues import  set_new_mapping 
+
 from styledctk_widgets.SCTkDB.DBUtils.ThemeValues import data as the_data
 
 import logging
@@ -83,14 +89,16 @@ class the_register_class():
     def save_new_theme(self):
         #TODO
         #[ ] COMMENT out preview widget and see if it still works
+
+               
         self.error_label_json.configure(text="") 
         self.error_label_preview.configure(text="") 
         preview_widget(1)
-        if self.new_indicator:
+        
+        if self.new_indicator:            
             if self.check_existing_name(self.new_theme_name):
                    if self.new_theme_name:
                         # preview_widget(1)
-
                         TV.save_to_new_theme(self.new_theme_name, self.new_common, self.new_specific, self.selected_theme_ind, self.selected_style, self.selected_widget)
                         self.update_theme_data()
                         mb = MessageBox()
@@ -103,8 +111,8 @@ class the_register_class():
                    self.error_label_json.configure(text="This Theme Name Already Exist!")
                    self.error_label_preview.configure(text="This Theme Name\n Already Exist!")
                
-         
-       
+
+      
     def delete_theme_file_data(self):
         TV.delete_these_themes(self.deleted_themes_ids, self.deleted_themes_data)  
         self.theme_deletion = False
@@ -133,7 +141,8 @@ class the_register_class():
     
     
     def update_from_theme(self, theme_ind):
-
+        
+      
         
         theme_id  = self.mapping["inds"][theme_ind]
 
@@ -152,6 +161,7 @@ class the_register_class():
         filtered_values = {key: value for key, value in values.items() if key == str(self.selected_style)}
         self.specific_properties=  filtered_values
         self.the_map = {"button","CTkButton"}
+
         
     def configure_input_dialog(self,widg,the_values):
         fcv = False 
@@ -589,7 +599,8 @@ class the_register_class():
         preview_widget(1)
         
     def update_the_mapping(self, deleted_index, deleted_id):
-        
+
+       
         self.mapping={"inds":{}, "ids":{}}
         ind = 0
         for id in self.themes_data[0]["themes"].keys():
@@ -597,13 +608,21 @@ class the_register_class():
             self.mapping["ids"].update({id:ind})
             
             ind=ind+1
+
+    
+        
+        set_new_mapping(self.mapping)
+ 
         
     def delete_theme(self):
+
+ 
 
         selected_theme = self.selected_theme_ind
         
         my_register.theme_deletion=True
         self.num_themes = self.num_themes-1
+
     
         id_del  = self.mapping["inds"][selected_theme]
 
@@ -612,6 +631,11 @@ class the_register_class():
 
         # del self.themes_data[0]["themes"][selected_theme]
         self.themes_data[0]["num_themes"]=self.num_themes 
+    
+        stv()    
+
+
+          
         theme_data=self.themes_data[1].pop(selected_theme)
         # del self.themes_data[1][selected_theme]
         self.deleted_themes_data[0].update({id_del:register_data})   
@@ -639,8 +663,12 @@ class the_register_class():
 
         
         preview_widget(1)
+        update_data()
+
+        mb = MessageBox()
+        mb("Theme Deleted!", ask=False)
     
-     
+
   
     
 def fill_left_bottom_pane(left_bottom_pane):
@@ -744,6 +772,8 @@ def change_selected_theme(choice):
     display_list_styles(choice)
     display_list_widgets(choice)
     preview_widget(0)
+
+
     
 
 def change_selected_style(choice):
@@ -879,10 +909,10 @@ def correctValueTheme(event):
 def update_data()    :
     global my_register
     if my_register.theme_deletion:
-        mb = MessageBox()
-        answer = mb("Do You Want To Delete The Themes Files Permenantly ?")
-        if answer:
-            my_register.delete_theme_file_data()
+        # mb = MessageBox()
+        # answer = mb("Do You Want To Delete The Themes Files Permenantly ?")
+        # if answer:
+        my_register.delete_theme_file_data()
             
     
     
@@ -910,12 +940,20 @@ def create_display_zone(left_pane):
     display_zone= my_register.create_display(left_pane)   
     display_zone.grid(sticky="nesw", columnspan=2, pady=5,padx=5)
 
+def clean_backup_files():
+    mb = MessageBox()
+    answer = mb("Cleaning Backup Files.", "Do You Want to Delete Permanently Deleted Themes Files?",ask=True)
+    if answer:
+        TV.clean_the_backup_files()
+
 def fill_left_pane(left_pane):
     global my_register
     
     left_pane.grid_propagate(False)
     # left_pane.grid_rowconfigure(0, weight=1)
     left_pane.grid_columnconfigure(0, weight=1)
+    left_pane.grid_columnconfigure(1, weight=1)
+    # left_pane.grid_columnconfigure(2, weight=1)
     
     label_themes = ctk.CTkLabel(left_pane, text="Themes", fg_color="transparent", text_color="#f6b2df",font=("MuseoModerno",18,"normal"))
     label_themes.grid(row=0, column=0, padx=5, pady=5, sticky="w")
@@ -931,13 +969,14 @@ def fill_left_pane(left_pane):
     
     
     frame_theme_buttons =  ctk.CTkFrame(left_pane, fg_color="transparent")
-    frame_theme_buttons.grid(row=1, column=1, padx=5, pady=5, )    
+    frame_theme_buttons.grid(row=1, column=1, padx=5, pady=5,sticky="e"    )    
     
     button_delete_th = ctk.CTkButton(frame_theme_buttons,text="➖Delete", fg_color="#debecd",width=30,text_color="#402a36", hover_color="#D5B7C5", command = delete_theme)
-    button_delete_th.grid(row=1, column=1, padx=5, pady=5, sticky="e")
+    button_delete_th.grid(row=0, column=1, padx=5, pady=5, sticky="e")
     
-    button_update_data = ctk.CTkButton(frame_theme_buttons,text="⚠️Update Themes List After Theme Deletion", fg_color="#debecd",width=30,text_color="#402a36", hover_color="#D5B7C5", command = update_data)
-    button_update_data.grid(row=1, column=0, padx=5, pady=5, sticky="e")    
+    
+    button_update_data = ctk.CTkButton(frame_theme_buttons,text="⚠️Clean Backup Files", fg_color="#debecd",width=30,text_color="#402a36", hover_color="#D5B7C5", command = clean_backup_files)
+    button_update_data.grid(row=0, column=0, padx=5, pady=5, sticky="e")    
 
     label_styles = ctk.CTkLabel(left_pane, text="Styles", fg_color="transparent", text_color="#f6b2df",font=("MuseoModerno",18,"normal"))
     label_styles.grid(row=2, column=0, padx=5, pady=5, sticky="w")
