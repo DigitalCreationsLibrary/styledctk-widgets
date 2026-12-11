@@ -21,7 +21,7 @@ pip install styledctk-widgets
 
 ## License
 
-`styledctk-widgets` is distributed under the terms of the following  [License](License) license.
+`styledctk-widgets` is distributed under the terms of the following  [License](https://github.com/DigitalCreationsLibrary/styledctk-widgets?tab=License-1-ov-file).
 
 # Example
 In the example, a SCTkButton widget is used. The theme number is 0, and the style number is 0
