@@ -3,6 +3,10 @@ import customtkinter as ctk
 import json
 import importlib
 import copy
+import os
+import sys
+import tkinter as tk
+from PIL import ImageTk
 
 from styledctk_widgets.SCTkDB.DBUtils import ThemeValues as TV
 from styledctk_widgets.SCTkDB.DBUtils.ThemeValues import  get_me_my_new_theme_values as gtv
@@ -22,7 +26,6 @@ my_register = None
 
 logging.basicConfig(level=logging.DEBUG)
 
-# logging.disable()
 logging.disable(logging.NOTSET)
 
 
@@ -128,8 +131,8 @@ class the_register_class():
         theme_name = self.theme_name_widget.get()
         values,indicator = TV.recup_these_values(common, specific, style,widget,theme)
         if not indicator:
-            self.error_label_json.configure(text="The Json Text Is Mal Formed")
-            self.error_label_preview.configure(text="The Json Text Is Mal Formed")            
+            self.error_label_json.configure(text="The Json Text\n Is Mal Formed")
+            self.error_label_preview.configure(text="The Json Text\n Is Mal Formed")            
             self.new_indicator = indicator
           
         else:    
@@ -185,8 +188,11 @@ class the_register_class():
         widg.__class__.mro()[1].configure(widg, fg_color=widg._fg_color)
 
     def display_code(self,the_values,type,my_widget):
-        widget_name =my_widget.__str__().split('.')[-1][1:-1]
-        #widget_name = self.selected_widget
+        global my_register
+        # widget_name =my_widget.__str__().split('.')[-1][1:-1]
+
+        widget_name="ctk"+my_register.selected_widget
+
         code=self.prepare_code(widget_name,the_values)
         self.display_cwindow(widget_name,code)
 
@@ -337,7 +343,7 @@ class the_register_class():
         except:
             self.error_label_preview.configure(text="Incorrect Properties")
             
-            self.error_label_json.configure(text="Incorrect Properties")
+            self.error_label_json.configure(text="Incorrect\n Properties")
             
             try:
                     if "fg_color" in the_values.keys():
@@ -388,8 +394,8 @@ class the_register_class():
             
     def create_error_zone(self,error_zone):
         
-        error_label_json = ctk.CTkLabel(error_zone,text="Error Label Json", fg_color="transparent", text_color="#EB5160",font=("MuseoModerno",18,"bold"))
-        error_label_json.pack(side="left", padx=10)
+        error_label_json = ctk.CTkLabel(error_zone,text="Error Label Json", fg_color="transparent", text_color="#EB5160",font=("MuseoModerno",11,"bold"))
+        error_label_json.pack(side="left", padx=5)
         
         self.error_zone = error_zone
         self.error_label_json = error_label_json
@@ -1169,13 +1175,30 @@ def add_panes(mw):
     bottom_pane.pack(side="bottom", )
     fill_left_bottom_pane(bottom_pane)
 
+def setIcon(window):
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+        
+    if sys.platform.startswith("win"):
+        file_path=os.path.join(base_dir+"\\ASSETS\\", "prj-icon.png")
+        window.iconbitmap(file_path)
+    else:
+        file_path=os.path.join(base_dir, "\\ASSETS\\prj-icon.png")
+        window.icon_image = tk.PhotoImage(file=file_path)
+        window.iconphoto(True, window.icon_image)
+        
+    window.iconpath = ImageTk.PhotoImage(file=file_path)
+    window.wm_iconbitmap()
+    window.iconphoto(False, window.iconpath)
+
 def show_config_window():
     main_window = ctk.CTk()
     main_window.title("Themes Configuration")
     main_window.geometry("1200x600+45+25")     
     main_window.configure(fg_color="#121318")
     main_window.resizable(False,False)
+    setIcon(main_window)
     add_panes(main_window)
+
 
     main_window.mainloop()
 

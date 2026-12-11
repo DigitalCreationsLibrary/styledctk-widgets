@@ -24,7 +24,7 @@ pip install styledctk-widgets
 `styledctk-widgets` is distributed under the terms of the following  [License](License) license.
 
 # Example
-In the example, a SCTkButton is used. The theme number is 0, and the style number is 0
+In the example, a SCTkButton widget is used. The theme number is 0, and the style number is 0
 
 ```python
 from styledctk_widgets import SCTkButton 
@@ -36,7 +36,8 @@ def oneB():
     main_window = ctk.CTk()
     main_window.geometry("300x200")
     main_window.title("Testing the library")
-    
+    # if used theme and style set to -1 or not defined, the default theme and style will be used
+    # The default theme and style are defined are set only when you use the SCTk class
     but= SCTkButton(main_window, theme=0,style=0)
     but.pack(padx=20,pady=20)
     
@@ -46,3 +47,11 @@ def oneB():
 if __name__=="__main__":
     oneB()
 ```
+
+To create new **themes** or new **styles**, you can use the library using the folowing command:
+
+```shell
+styledctk-widgets config
+```
+This is the Interface you will get:
+![alt text](image.png)

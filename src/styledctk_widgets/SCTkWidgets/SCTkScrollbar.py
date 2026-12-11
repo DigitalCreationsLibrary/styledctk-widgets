@@ -18,7 +18,6 @@ class SCTkScrollbar(CTK.CTkScrollbar):
     def init_config(self):
 
         if "orientation" in self.themevalues.keys():
-            logging.debug("I should be here, and I am here")
             self._orientation=self.themevalues["orientation"]
             del self.themevalues["orientation"]
             if (self._orientation=="vertical"):
@@ -39,7 +38,6 @@ class SCTkScrollbar(CTK.CTkScrollbar):
                     
                     
             if (self._orientation=="horizontal"):
-                logging.debug("I shouldn't be here, but I am here")
                 if "height" in self.themevalues.keys():
                     h=self.themevalues["height"]
                 else:
